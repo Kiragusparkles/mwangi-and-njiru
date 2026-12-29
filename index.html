@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mwangi &amp; Njiru — Vintage Magazine Studio</title>
+
+  <!-- Google Fonts: Playfair Display, Lora, Courier Prime -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --paper-bg: #f4eee1;
+      --paper-card: #faf6ee;
+      --paper-tint: #ece3d2;
+      --ink: #231f1a;
+      --ink-muted: #5a4f42;
+      --oxblood: #7a2424;
+      --oxblood-dark: #5c1919;
+      --rule: rgba(35, 31, 26, 0.22);
+      --rule-strong: #231f1a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle vintage paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image:
+        radial-gradient(#231f1a 0.6px, transparent 0.6px),
+        radial-gradient(#5a4f42 0.5px, transparent 0.5px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-body {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .font-mono-print {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    /* Masthead double rules */
+    .masthead-rule-top {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.45rem 0;
+    }
+
+    .masthead-rule-bottom {
+      border-top: 1px solid var(--rule);
+      border-bottom: 3px double var(--rule-strong);
+      padding-bottom: 1.25rem;
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2.15rem, 6.2vw, 4.35rem);
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0.35rem 0 0.25rem;
+      text-wrap: balance;
+    }
+
+    /* Monogram stamp */
+    .mn-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--oxblood);
+      color: var(--oxblood);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      background-color: var(--paper-card);
+      box-shadow: inset 0 0 0 2px var(--paper-bg);
+    }
+
+    /* Buttons - sharp vintage print aesthetic */
+    .btn-print {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--paper-card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background-color: var(--paper-tint);
+    }
+
+    .btn-oxblood {
+      background-color: var(--oxblood);
+      border-color: var(--oxblood);
+      color: #faf6ee;
+    }
+
+    .btn-oxblood:hover {
+      background-color: var(--oxblood-dark);
+      border-color: var(--oxblood-dark);
+    }
+
+    /* Section Nav Bar */
+    .nav-strip {
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 0.15rem 0;
+    }
+
+    .nav-tab {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.65rem 0.85rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      color: var(--oxblood);
+      border-bottom-color: var(--oxblood);
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .print-card {
+      background-color: var(--paper-card);
+      border: 1px solid var(--rule);
+      padding: 1.35rem 1.35rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .print-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      box-shadow: 0 6px 18px rgba(35, 31, 26, 0.09);
+    }
+
+    /* Empty state double/dashed box */
+    .empty-press {
+      background-color: var(--paper-card);
+      border: 1px dashed var(--rule-strong);
+      outline: 4px solid var(--paper-card);
+      outline-offset: -8px;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      margin: 2.5rem auto;
+      max-width: 680px;
+    }
+
+    /* Reader Drop Cap */
+    .drop-cap-body > p:first-of-type::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left;
+      font-size: 3.85rem;
+      line-height: 0.78;
+      padding-right: 0.55rem;
+      padding-top: 0.25rem;
+      color: var(--oxblood);
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(24, 20, 16, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background-color: var(--paper-card);
+      border: 1px solid var(--ink);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    /* Form inputs */
+    .print-input,
+    .print-select,
+    .print-textarea {
+      width: 100%;
+      background-color: #fffdf8;
+      border: 1px solid rgba(35, 31, 26, 0.35);
+      border-radius: 2px;
+      padding: 0.55rem 0.7rem;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .print-input:focus,
+    .print-select:focus,
+    .print-textarea:focus {
+      outline: none;
+      border-color: var(--oxblood);
+      box-shadow: 0 0 0 2px rgba(122, 36, 36, 0.12);
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 80;
+      background-color: var(--ink);
+      color: var(--paper-card);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--oxblood);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- MASTHEAD -->
+    <header class="mb-4">
+      <!-- Top Metadata Strip -->
+      <div class="masthead-rule-top flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] font-mono-print uppercase tracking-[0.12em] text-[#5a4f42]">
+        <span id="mastheadVolume">Vol. I &middot; No. 01</span>
+        <span id="mastheadTagline" class="text-center">An Independent Journal of Ideas, Culture &amp; Field Notes</span>
+        <span id="mastheadDate"></span>
+      </div>
+
+      <!-- Center Broadsheet Title -->
+      <div class="masthead-rule-bottom text-center pt-5 pb-4">
+        <h1 id="mastheadTitle" class="masthead-title">Mwangi &amp; Njiru</h1>
+
+        <!-- Vintage Ornament + Monogram Stamp -->
+        <div class="flex items-center justify-center gap-3 mt-3">
+          <span class="h-px w-12 sm:w-20 bg-[#231f1a]/30"></span>
+          <span class="mn-stamp" id="mastheadStamp" aria-hidden="true">MN</span>
+          <span class="h-px w-12 sm:w-20 bg-[#231f1a]/30"></span>
+        </div>
+
+        <!-- Minimal Utility Bar -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btnNewEntry" class="btn-print btn-oxblood" type="button">
+            <span>+</span> New Entry
+          </button>
+          <button id="btnEditSections" class="btn-print" type="button">
+            <span>&#9998;</span> Edit Sections
+          </button>
+          <button id="btnManage" class="btn-print" type="button">
+            <span>&#9881;</span> Manage / Settings
+          </button>
+          <span id="syncStatus" class="font-mono-print text-[10px] uppercase tracking-[0.1em] px-2.5 py-1.5 border border-[#231f1a]/25 bg-[#faf6ee] text-[#5a4f42] rounded-[2px] inline-flex items-center gap-1.5" title="Real-time cloud sync status">
+            <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-[#9a8f82]"></span>
+            <span id="syncText">Connecting...</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- EDITABLE SECTION NAVIGATION BAR -->
+    <nav aria-label="Journal Sections" class="mb-8">
+      <div id="sectionNav" class="nav-strip">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="mainContent">
+      <!-- Edition Summary Row -->
+      <div id="editionBar" class="hidden flex-wrap items-center justify-between gap-2 pb-3 mb-6 border-b border-[#231f1a]/20 font-mono-print text-xs uppercase tracking-[0.08em] text-[#5a4f42]">
+        <span id="activeSectionLabel">All Entries</span>
+        <span id="entryCountLabel">0 Entries</span>
+      </div>
+
+      <!-- Blank Writer-First Empty State -->
+      <section id="emptyState" class="empty-press">
+        <p class="font-mono-print text-xs uppercase tracking-[0.18em] text-[#7a2424] mb-3">
+          Press Is Ready &middot; Blank Edition
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#231f1a] mb-3">
+          Your broadsheet awaits its first page.
+        </h2>
+        <p class="font-body text-[#5a4f42] max-w-md mx-auto leading-relaxed mb-7 text-sm sm:text-base">
+          Nothing is pre-filled. Publish essays, Kikuyu vocabulary notes, two-sided technology debates, field observations, or puzzles directly into this local edition.
+        </p>
+        <button id="btnEmptyPublish" class="btn-print btn-oxblood px-6 py-3" type="button">
+          + Publish First Entry
+        </button>
+      </section>
+
+      <!-- Newspaper Entry Grid -->
+      <section id="entriesGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards rendered dynamically -->
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 pt-5 border-t border-[#231f1a] text-center font-mono-print text-[11px] uppercase tracking-[0.1em] text-[#5a4f42]">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span id="footerName">Mwangi &amp; Njiru</span>
+        <span>Cloud Synced Edition &middot; Export JSON anytime</span>
+        <span id="footerYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: COMPOSER (NEW / EDIT ENTRY) -->
+  <div id="composerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <div class="modal-sheet max-w-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between border-b border-[#231f1a]/25 pb-3 mb-5">
+        <div>
+          <p class="font-mono-print text-[11px] uppercase tracking-[0.15em] text-[#7a2424]">Editorial Desk</p>
+          <h2 id="composerTitle" class="font-display text-2xl sm:text-3xl font-bold">New Entry</h2>
+        </div>
+        <button type="button" class="btn-print px-2.5 py-1" data-close="composerModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="entryForm" class="space-y-4">
+        <input type="hidden" id="entryId" />
+
+        <div>
+          <label class="field-label" for="entryTitle">Headline / Title *</label>
+          <input class="print-input" id="entryTitle" type="text" required placeholder="e.g., Notes on Memory and the Wild Fig" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="field-label" for="entrySection">Section *</label>
+            <select class="print-select" id="entrySection" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="entryAuthor">Author</label>
+            <input class="print-input" id="entryAuthor" type="text" list="authorSuggestions" placeholder="Mwangi" />
+            <datalist id="authorSuggestions">
+              <option value="Mwangi"></option>
+              <option value="Njiru"></option>
+              <option value="Mwangi &amp; Njiru"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="field-label" for="entryDate">Date</label>
+            <input class="print-input" id="entryDate" type="date" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="entryExcerpt">Excerpt / Deck</label>
+          <input class="print-input" id="entryExcerpt" type="text" placeholder="A one-sentence summary shown on the front page card..." />
+        </div>
+
+        <div>
+          <label class="field-label" for="entryBody">Body Content *</label>
+          <textarea class="print-textarea" id="entryBody" rows="7" required placeholder="Write your essay, field note, or puzzle clues here. Separate paragraphs with a blank line."></textarea>
+        </div>
+
+        <!-- Optional Kikuyu Word Box -->
+        <div class="bg-[#ece3d2]/55 border border-[#231f1a]/20 p-4 rounded-[2px]">
+          <p class="font-mono-print text-[11px] uppercase tracking-[0.12em] text-[#7a2424] mb-2.5">Optional &middot; Kikuyu Word / Glossary Note</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="field-label" for="entryWord">Word / Term</label>
+              <input class="print-input" id="entryWord" type="text" placeholder="e.g., Ũũgĩ" />
+            </div>
+            <div>
+              <label class="field-label" for="entryPronunciation">Pronunciation / Meaning</label>
+              <input class="print-input" id="entryPronunciation" type="text" placeholder="e.g., oo-gee — wisdom, discernment" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Counter-Perspective Box -->
+        <div class="bg-[#ece3d2]/55 border border-[#231f1a]/20 p-4 rounded-[2px]">
+          <p class="font-mono-print text-[11px] uppercase tracking-[0.12em] text-[#7a2424] mb-2.5">Optional &middot; Counter-Perspective / Debate Note</p>
+          <textarea class="print-textarea" id="entryDebate" rows="2" placeholder="Add an opposing viewpoint or editorial rebuttal to appear in the reader sidebar..."></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-[#231f1a]/20">
+          <button type="button" class="btn-print" data-close="composerModal">Cancel</button>
+          <button type="submit" class="btn-print btn-oxblood px-5">Publish Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BROADSHEET READER -->
+  <div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerHeadline">
+    <div class="modal-sheet max-w-3xl p-6 sm:p-10">
+      <div class="flex items-center justify-between border-b border-[#231f1a]/25 pb-3 mb-6">
+        <span id="readerSection" class="font-mono-print text-[11px] uppercase tracking-[0.14em] text-[#7a2424] font-bold"></span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReaderEdit" class="btn-print py-1 px-2.5">Edit</button>
+          <button type="button" id="btnReaderDelete" class="btn-print py-1 px-2.5 text-[#7a2424] border-[#7a2424]/50">Delete</button>
+          <button type="button" class="btn-print py-1 px-2.5" data-close="readerModal" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <article>
+        <h2 id="readerHeadline" class="font-display text-3xl sm:text-4xl font-bold leading-tight text-[#231f1a] mb-3"></h2>
+        <p id="readerExcerpt" class="font-body italic text-lg text-[#5a4f42] mb-4"></p>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-print text-xs uppercase tracking-[0.08em] text-[#5a4f42] border-y border-[#231f1a]/20 py-2.5 mb-7">
+          <span id="readerAuthor"></span>
+          <span>&middot;</span>
+          <span id="readerDate"></span>
+        </div>
+
+        <div id="readerLayout" class="grid grid-cols-1 gap-7">
+          <div id="readerBody" class="drop-cap-body font-body text-[1.03rem] leading-[1.82] space-y-4 text-[#231f1a]"></div>
+          <aside id="readerSidebar" class="hidden space-y-4"></aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT SECTIONS -->
+  <div id="sectionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sectionsModalTitle">
+    <div class="modal-sheet max-w-lg p-6 sm:p-7">
+      <div class="flex items-start justify-between border-b border-[#231f1a]/25 pb-3 mb-5">
+        <div>
+          <p class="font-mono-print text-[11px] uppercase tracking-[0.15em] text-[#7a2424]">Masthead Navigation</p>
+          <h2 id="sectionsModalTitle" class="font-display text-2xl font-bold">Edit Sections</h2>
+        </div>
+        <button type="button" class="btn-print px-2.5 py-1" data-close="sectionsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <p class="text-sm text-[#5a4f42] mb-4">
+        Add, rename, reorder, or remove sections. The <strong>All</strong> tab is always kept first.
+      </p>
+
+      <div id="sectionsList" class="space-y-2 mb-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <form id="addSectionForm" class="flex gap-2 pt-3 border-t border-[#231f1a]/20">
+        <input id="newSectionInput" class="print-input" type="text" placeholder="New section name..." required />
+        <button type="submit" class="btn-print btn-oxblood">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MANAGE / SETTINGS -->
+  <div id="manageModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="modal-sheet max-w-xl p-6 sm:p-7">
+      <div class="flex items-start justify-between border-b border-[#231f1a]/25 pb-3 mb-5">
+        <div>
+          <p class="font-mono-print text-[11px] uppercase tracking-[0.15em] text-[#7a2424]">Pressroom</p>
+          <h2 id="manageModalTitle" class="font-display text-2xl font-bold">Manage &amp; Settings</h2>
+        </div>
+        <button type="button" class="btn-print px-2.5 py-1" data-close="manageModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="settingsForm" class="space-y-4 mb-6">
+        <div>
+          <label class="field-label" for="settingTitle">Publication Name</label>
+          <input class="print-input" id="settingTitle" type="text" required />
+        </div>
+        <div>
+          <label class="field-label" for="settingTagline">Tagline</label>
+          <input class="print-input" id="settingTagline" type="text" />
+        </div>
+        <div>
+          <label class="field-label" for="settingVolume">Volume / Issue</label>
+          <input class="print-input" id="settingVolume" type="text" />
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="btn-print btn-oxblood">Save Masthead</button>
+        </div>
+      </form>
+
+      <div class="border-t border-[#231f1a]/25 pt-5 space-y-3">
+        <p class="font-mono-print text-[11px] uppercase tracking-[0.14em] text-[#5a4f42]">Backup &amp; Archive</p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" id="btnExportJson" class="btn-print">Export JSON Backup</button>
+          <label class="btn-print cursor-pointer">
+            Import JSON Backup
+            <input type="file" id="importJsonInput" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="border-t border-[#231f1a]/25 mt-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-[#5a4f42]">Need a fresh slate? This removes all published entries.</p>
+        <button type="button" id="btnClearEntries" class="btn-print text-[#7a2424] border-[#7a2424]/60">Clear All Entries</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (async function () {
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'mwangi-njiru-default';
+      const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+      const DEFAULT_STATE = {
+        settings: {
+          title: 'Mwangi & Njiru',
+          tagline: 'An Independent Journal of Ideas, Culture & Field Notes',
+          volume: 'Vol. I · No. 01'
+        },
+        sections: [
+          'Kikuyu & African Philosophy',
+          'Myth & Symbolism',
+          'AI & Tech Debates',
+          'Field Notes',
+          'Puzzles'
+        ],
+        entries: [] // Completely blank by default
+      };
+
+      let state = structuredClone(DEFAULT_STATE);
+      let activeSection = 'All';
+      let readingEntryId = null;
+
+      let db = null;
+      let auth = null;
+      let user = null;
+      let metaRef = null;
+      let entriesCol = null;
+
+      function setSyncStatus(mode, text) {
+        const dot = document.getElementById('syncDot');
+        const label = document.getElementById('syncText');
+        if (!dot || !label) return;
+        label.textContent = text;
+        if (mode === 'live') {
+          dot.style.backgroundColor = '#2f6f4e';
+        } else if (mode === 'syncing') {
+          dot.style.backgroundColor = '#b7791f';
+        } else {
+          dot.style.backgroundColor = '#7a2424';
+        }
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T12:00:00');
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      function getInitials(title) {
+        const cleaned = (title || 'MN').replace(/&/g, ' ').trim();
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return cleaned.slice(0, 2).toUpperCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* Cloud Write Helpers */
+      async function saveMetaToCloud() {
+        if (!user || !metaRef) return;
+        try {
+          setSyncStatus('syncing', 'Syncing...');
+          await setDoc(metaRef, {
+            settings: state.settings,
+            sections: state.sections,
+            updatedAt: Date.now()
+          });
+          setSyncStatus('live', 'Live / Synced');
+        } catch (err) {
+          setSyncStatus('error', 'Sync Error');
+          showToast('Could not sync masthead/sections.');
+        }
+      }
+
+      async function saveEntryToCloud(entry) {
+        if (!user || !entriesCol) return;
+        try {
+          setSyncStatus('syncing', 'Syncing...');
+          await setDoc(doc(entriesCol, entry.id), entry);
+          setSyncStatus('live', 'Live / Synced');
+        } catch (err) {
+          setSyncStatus('error', 'Sync Error');
+          showToast('Could not sync entry.');
+        }
+      }
+
+      async function deleteEntryFromCloud(entryId) {
+        if (!user || !entriesCol) return;
+        try {
+          setSyncStatus('syncing', 'Syncing...');
+          await deleteDoc(doc(entriesCol, entryId));
+          setSyncStatus('live', 'Live / Synced');
+        } catch (err) {
+          setSyncStatus('error', 'Sync Error');
+          showToast('Could not delete entry from cloud.');
+        }
+      }
+
+      /* Render Masthead */
+      function renderMasthead() {
+        const { title, tagline, volume } = state.settings;
+        document.getElementById('mastheadTitle').textContent = title;
+        document.getElementById('mastheadTagline').textContent = tagline;
+        document.getElementById('mastheadVolume').textContent = volume;
+        document.getElementById('mastheadStamp').textContent = getInitials(title);
+        document.getElementById('footerName').textContent = title;
+        document.title = `${title} — Vintage Magazine Studio`;
+
+        const now = new Date();
+        document.getElementById('mastheadDate').textContent = now.toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        document.getElementById('footerYear').textContent = `© ${now.getFullYear()}`;
+      }
+
+      /* Render Section Tabs */
+      function renderSectionsNav() {
+        const nav = document.getElementById('sectionNav');
+        const allTabs = ['All', ...state.sections];
+        if (!allTabs.includes(activeSection)) activeSection = 'All';
+
+        nav.innerHTML = allTabs
+          .map(
+            (name) => `
+            <button
+              type="button"
+              class="nav-tab ${name === activeSection ? 'active' : ''}"
+              data-section="${escapeHtml(name)}"
+            >${escapeHtml(name)}</button>`
+          )
+          .join('');
+
+        nav.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSection = btn.getAttribute('data-section');
+            renderSectionsNav();
+            renderEntries();
+          });
+        });
+      }
+
+      /* Render Entries Grid or Empty State */
+      function renderEntries() {
+        const grid = document.getElementById('entriesGrid');
+        const empty = document.getElementById('emptyState');
+        const editionBar = document.getElementById('editionBar');
+        const activeLabel = document.getElementById('activeSectionLabel');
+        const countLabel = document.getElementById('entryCountLabel');
+
+        const filtered =
+          activeSection === 'All'
+            ? state.entries
+            : state.entries.filter((e) => e.section === activeSection);
+
+        if (state.entries.length === 0) {
+          empty.classList.remove('hidden');
+          grid.classList.add('hidden');
+          editionBar.classList.add('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        editionBar.classList.remove('hidden');
+        editionBar.classList.add('flex');
+        activeLabel.textContent = activeSection === 'All' ? 'All Sections' : activeSection;
+        countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
+
+        if (filtered.length === 0) {
+          grid.classList.remove('hidden');
+          grid.innerHTML = `
+            <div class="col-span-full bg-[#faf6ee] border border-dashed border-[#231f1a]/40 p-10 text-center">
+              <p class="font-mono-print text-xs uppercase tracking-[0.12em] text-[#5a4f42] mb-3">
+                No entries filed under "${escapeHtml(activeSection)}" yet.
+              </p>
+              <button type="button" id="btnAddInSection" class="btn-print btn-oxblood">+ Write in this Section</button>
+            </div>`;
+          const btn = document.getElementById('btnAddInSection');
+          if (btn) btn.addEventListener('click', () => openComposer(null, activeSection));
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        grid.innerHTML = filtered
+          .map((entry) => {
+            const excerpt =
+              entry.excerpt && entry.excerpt.trim()
+                ? entry.excerpt.trim()
+                : (entry.body || '').trim().slice(0, 140) + ((entry.body || '').length > 140 ? '…' : '');
+            const hasWord = Boolean(entry.word && entry.word.trim());
+            const hasDebate = Boolean(entry.debate && entry.debate.trim());
+
+            return `
+            <article class="print-card" data-id="${escapeHtml(entry.id)}" tabindex="0" role="button" aria-label="Read ${escapeHtml(entry.title)}">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-print text-[10px] uppercase tracking-[0.12em] text-[#7a2424] font-bold truncate">
+                  ${escapeHtml(entry.section)}
+                </span>
+                <span class="font-mono-print text-[10px] text-[#5a4f42] shrink-0">
+                  ${escapeHtml(formatDisplayDate(entry.date))}
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold leading-snug text-[#231f1a] mb-2.5">
+                ${escapeHtml(entry.title)}
+              </h3>
+
+              <p class="font-body text-sm text-[#5a4f42] leading-relaxed mb-4 flex-1">
+                ${escapeHtml(excerpt)}
+              </p>
+
+              <div class="pt-3 border-t border-[#231f1a]/15 flex items-center justify-between gap-2 font-mono-print text-[11px] text-[#5a4f42]">
+                <span class="truncate">By ${escapeHtml(entry.author || 'Staff')}</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  ${hasWord ? '<span title="Includes Kikuyu word note" class="px-1.5 py-0.5 border border-[#7a2424]/40 text-[#7a2424] text-[9px] uppercase">Word</span>' : ''}
+                  ${hasDebate ? '<span title="Includes debate note" class="px-1.5 py-0.5 border border-[#231f1a]/30 text-[#231f1a] text-[9px] uppercase">Debate</span>' : ''}
+                </span>
+              </div>
+            </article>`;
+          })
+          .join('');
+
+        grid.querySelectorAll('.print-card').forEach((card) => {
+          const open = () => openReader(card.getAttribute('data-id'));
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      /* Modal Helpers */
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+        if (!document.querySelector('.modal-backdrop.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      /* Composer Modal */
+      function openComposer(entry = null, preferredSection = null) {
+        const select = document.getElementById('entrySection');
+        select.innerHTML = state.sections
+          .map((sec) => `<option value="${escapeHtml(sec)}">${escapeHtml(sec)}</option>`)
+          .join('');
+
+        const today = new Date().toISOString().split('T')[0];
+
+        if (entry) {
+          document.getElementById('composerTitle').textContent = 'Edit Entry';
+          document.getElementById('entryId').value = entry.id;
+          document.getElementById('entryTitle').value = entry.title || '';
+          document.getElementById('entrySection').value = state.sections.includes(entry.section)
+            ? entry.section
+            : state.sections[0];
+          document.getElementById('entryAuthor').value = entry.author || '';
+          document.getElementById('entryDate').value = entry.date || today;
+          document.getElementById('entryExcerpt').value = entry.excerpt || '';
+          document.getElementById('entryBody').value = entry.body || '';
+          document.getElementById('entryWord').value = entry.word || '';
+          document.getElementById('entryPronunciation').value = entry.pronunciation || '';
+          document.getElementById('entryDebate').value = entry.debate || '';
+        } else {
+          document.getElementById('composerTitle').textContent = 'New Entry';
+          document.getElementById('entryForm').reset();
+          document.getElementById('entryId').value = '';
+          document.getElementById('entryDate').value = today;
+          document.getElementById('entryAuthor').value = 'Mwangi';
+          if (preferredSection && state.sections.includes(preferredSection)) {
+            document.getElementById('entrySection').value = preferredSection;
+          }
+        }
+
+        openModal('composerModal');
+      }
+
+      document.getElementById('entryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('entryId').value;
+        const payload = {
+          id: id || 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: document.getElementById('entryTitle').value.trim(),
+          section: document.getElementById('entrySection').value,
+          author: document.getElementById('entryAuthor').value.trim() || 'Mwangi',
+          date: document.getElementById('entryDate').value || new Date().toISOString().split('T')[0],
+          excerpt: document.getElementById('entryExcerpt').value.trim(),
+          body: document.getElementById('entryBody').value.trim(),
+          word: document.getElementById('entryWord').value.trim(),
+          pronunciation: document.getElementById('entryPronunciation').value.trim(),
+          debate: document.getElementById('entryDebate').value.trim(),
+          createdAt: id ? (state.entries.find((i) => i.id === id)?.createdAt || Date.now()) : Date.now()
+        };
+
+        if (id) {
+          const idx = state.entries.findIndex((item) => item.id === id);
+          if (idx !== -1) state.entries[idx] = payload;
+          showToast('Entry updated.');
+        } else {
+          state.entries.unshift(payload);
+          showToast('Entry published.');
+        }
+
+        renderEntries();
+        closeModal('composerModal');
+        await saveEntryToCloud(payload);
+      });
+
+      /* Broadsheet Reader Modal */
+      function openReader(id) {
+        const entry = state.entries.find((e) => e.id === id);
+        if (!entry) return;
+        readingEntryId = id;
+
+        document.getElementById('readerSection').textContent = entry.section;
+        document.getElementById('readerHeadline').textContent = entry.title;
+
+        const excerptEl = document.getElementById('readerExcerpt');
+        if (entry.excerpt && entry.excerpt.trim()) {
+          excerptEl.textContent = entry.excerpt;
+          excerptEl.classList.remove('hidden');
+        } else {
+          excerptEl.classList.add('hidden');
+        }
+
+        document.getElementById('readerAuthor').textContent = `By ${entry.author || 'Staff'}`;
+        document.getElementById('readerDate').textContent = formatDisplayDate(entry.date);
+
+        const paragraphs = (entry.body || '')
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+        document.getElementById('readerBody').innerHTML = paragraphs
+          .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`)
+          .join('');
+
+        const sidebar = document.getElementById('readerSidebar');
+        const layout = document.getElementById('readerLayout');
+        const blocks = [];
+
+        if (entry.word && entry.word.trim()) {
+          blocks.push(`
+            <div class="bg-[#ece3d2] border border-[#231f1a]/25 p-4">
+              <p class="font-mono-print text-[10px] uppercase tracking-[0.14em] text-[#7a2424] font-bold mb-1">Kikuyu Word / Glossary</p>
+              <p class="font-display text-2xl font-bold text-[#231f1a] mb-1">${escapeHtml(entry.word)}</p>
+              ${entry.pronunciation ? `<p class="font-body text-sm text-[#5a4f42] italic">${escapeHtml(entry.pronunciation)}</p>` : ''}
+            </div>`);
+        }
+
+        if (entry.debate && entry.debate.trim()) {
+          blocks.push(`
+            <div class="bg-[#faf6ee] border-l-4 border-[#7a2424] border-y border-r border-[#231f1a]/20 p-4">
+              <p class="font-mono-print text-[10px] uppercase tracking-[0.14em] text-[#7a2424] font-bold mb-1.5">Counter-Perspective</p>
+              <p class="font-body text-sm leading-relaxed text-[#231f1a]">${escapeHtml(entry.debate)}</p>
+            </div>`);
+        }
+
+        if (blocks.length > 0) {
+          sidebar.innerHTML = blocks.join('');
+          sidebar.classList.remove('hidden');
+          layout.className = 'grid grid-cols-1 md:grid-cols-3 gap-7';
+          document.getElementById('readerBody').className =
+            'drop-cap-body md:col-span-2 font-body text-[1.03rem] leading-[1.82] space-y-4 text-[#231f1a]';
+        } else {
+          sidebar.classList.add('hidden');
+          layout.className = 'grid grid-cols-1 gap-7';
+          document.getElementById('readerBody').className =
+            'drop-cap-body font-body text-[1.03rem] leading-[1.82] space-y-4 text-[#231f1a]';
+        }
+
+        openModal('readerModal');
+      }
+
+      document.getElementById('btnReaderEdit').addEventListener('click', () => {
+        const entry = state.entries.find((e) => e.id === readingEntryId);
+        if (!entry) return;
+        closeModal('readerModal');
+        openComposer(entry);
+      });
+
+      document.getElementById('btnReaderDelete').addEventListener('click', async () => {
+        if (!readingEntryId) return;
+        const targetId = readingEntryId;
+        state.entries = state.entries.filter((e) => e.id !== targetId);
+        renderEntries();
+        closeModal('readerModal');
+        showToast('Entry deleted.');
+        await deleteEntryFromCloud(targetId);
+      });
+
+      /* Edit Sections Modal */
+      function renderSectionsEditor() {
+        const list = document.getElementById('sectionsList');
+        list.innerHTML = state.sections
+          .map(
+            (name, idx) => `
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                class="print-input py-1.5 text-sm"
+                value="${escapeHtml(name)}"
+                data-sec-idx="${idx}"
+                aria-label="Rename section ${escapeHtml(name)}"
+              />
+              <button type="button" class="btn-print px-2 py-1.5" data-move-up="${idx}" ${idx === 0 ? 'disabled style="opacity:0.4;cursor:default;"' : ''} title="Move up">&uarr;</button>
+              <button type="button" class="btn-print px-2 py-1.5" data-move-down="${idx}" ${idx === state.sections.length - 1 ? 'disabled style="opacity:0.4;cursor:default;"' : ''} title="Move down">&darr;</button>
+              <button type="button" class="btn-print px-2.5 py-1.5 text-[#7a2424]" data-del-sec="${idx}" title="Delete section">&times;</button>
+            </div>`
+          )
+          .join('');
+
+        list.querySelectorAll('[data-sec-idx]').forEach((input) => {
+          input.addEventListener('change', async () => {
+            const idx = Number(input.getAttribute('data-sec-idx'));
+            const oldName = state.sections[idx];
+            const newName = input.value.trim();
+            if (!newName) {
+              input.value = oldName;
+              return;
+            }
+            state.sections[idx] = newName;
+            const affected = state.entries.filter((e) => e.section === oldName);
+            affected.forEach((e) => { e.section = newName; });
+            if (activeSection === oldName) activeSection = newName;
+            renderSectionsNav();
+            renderEntries();
+            showToast('Section renamed.');
+            await saveMetaToCloud();
+            for (const item of affected) {
+              await saveEntryToCloud(item);
+            }
+          });
+        });
+
+        list.querySelectorAll('[data-move-up]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const idx = Number(btn.getAttribute('data-move-up'));
+            if (idx <= 0) return;
+            [state.sections[idx - 1], state.sections[idx]] = [state.sections[idx], state.sections[idx - 1]];
+            renderSectionsEditor();
+            renderSectionsNav();
+            await saveMetaToCloud();
+          });
+        });
+
+        list.querySelectorAll('[data-move-down]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const idx = Number(btn.getAttribute('data-move-down'));
+            if (idx >= state.sections.length - 1) return;
+            [state.sections[idx], state.sections[idx + 1]] = [state.sections[idx + 1], state.sections[idx]];
+            renderSectionsEditor();
+            renderSectionsNav();
+            await saveMetaToCloud();
+          });
+        });
+
+        list.querySelectorAll('[data-del-sec]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (state.sections.length <= 1) {
+              showToast('Keep at least one section.');
+              return;
+            }
+            const idx = Number(btn.getAttribute('data-del-sec'));
+            const removed = state.sections.splice(idx, 1)[0];
+            if (activeSection === removed) activeSection = 'All';
+            renderSectionsEditor();
+            renderSectionsNav();
+            renderEntries();
+            showToast('Section removed.');
+            await saveMetaToCloud();
+          });
+        });
+      }
+
+      document.getElementById('addSectionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newSectionInput');
+        const name = input.value.trim();
+        if (!name) return;
+        if (state.sections.includes(name)) {
+          showToast('Section already exists.');
+          return;
+        }
+        state.sections.push(name);
+        input.value = '';
+        renderSectionsEditor();
+        renderSectionsNav();
+        showToast('Section added.');
+        await saveMetaToCloud();
+      });
+
+      /* Manage / Settings Modal */
+      function openManage() {
+        document.getElementById('settingTitle').value = state.settings.title;
+        document.getElementById('settingTagline').value = state.settings.tagline;
+        document.getElementById('settingVolume').value = state.settings.volume;
+        openModal('manageModal');
+      }
+
+      document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.settings.title = document.getElementById('settingTitle').value.trim() || 'Mwangi & Njiru';
+        state.settings.tagline = document.getElementById('settingTagline').value.trim();
+        state.settings.volume = document.getElementById('settingVolume').value.trim();
+        renderMasthead();
+        closeModal('manageModal');
+        showToast('Masthead updated.');
+        await saveMetaToCloud();
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mwangi-and-njiru-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON backup exported.');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.entries) || !Array.isArray(parsed.sections)) {
+              throw new Error('Invalid format');
+            }
+            state = {
+              settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+              sections: parsed.sections.length > 0 ? parsed.sections : [...DEFAULT_STATE.sections],
+              entries: parsed.entries
+            };
+            renderMasthead();
+            renderSectionsNav();
+            renderEntries();
+            closeModal('manageModal');
+            showToast('Backup imported.');
+            await saveMetaToCloud();
+            for (const item of state.entries) {
+              await saveEntryToCloud(item);
+            }
+          } catch {
+            showToast('Invalid JSON backup file.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnClearEntries').addEventListener('click', async () => {
+        const toDelete = [...state.entries];
+        state.entries = [];
+        renderEntries();
+        closeModal('manageModal');
+        showToast('All entries cleared.');
+        for (const item of toDelete) {
+          await deleteEntryFromCloud(item.id);
+        }
+      });
+
+      /* Wire Top Buttons */
+      document.getElementById('btnNewEntry').addEventListener('click', () => openComposer());
+      document.getElementById('btnEmptyPublish').addEventListener('click', () => openComposer());
+      document.getElementById('btnEditSections').addEventListener('click', () => {
+        renderSectionsEditor();
+        openModal('sectionsModal');
+      });
+      document.getElementById('btnManage').addEventListener('click', openManage);
+
+      /* Keyboard Escape to close top modal */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const open = document.querySelectorAll('.modal-backdrop.open');
+          if (open.length) closeModal(open[open.length - 1].id);
+        }
+      });
+
+      /* Initial Render */
+      renderMasthead();
+      renderSectionsNav();
+      renderEntries();
+
+      /* Initialize Real-Time Cloud Sync */
+      if (firebaseConfig) {
+        try {
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            user = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            user = cred.user;
+          }
+
+          metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'magazine_meta', 'main');
+          entriesCol = collection(db, 'artifacts', appId, 'public', 'data', 'magazine_entries');
+
+          onSnapshot(
+            metaRef,
+            (snap) => {
+              if (snap.exists()) {
+                const data = snap.data();
+                if (data.settings) {
+                  state.settings = { ...DEFAULT_STATE.settings, ...data.settings };
+                }
+                if (Array.isArray(data.sections) && data.sections.length > 0) {
+                  state.sections = data.sections;
+                }
+                renderMasthead();
+                renderSectionsNav();
+                renderEntries();
+              }
+              setSyncStatus('live', 'Live / Synced');
+            },
+            () => {
+              setSyncStatus('error', 'Offline');
+            }
+          );
+
+          onSnapshot(
+            entriesCol,
+            (snap) => {
+              const items = [];
+              snap.forEach((docSnap) => {
+                items.push(docSnap.data());
+              });
+              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              state.entries = items;
+              renderEntries();
+              setSyncStatus('live', 'Live / Synced');
+            },
+            () => {
+              setSyncStatus('error', 'Offline');
+            }
+          );
+        } catch (err) {
+          setSyncStatus('error', 'Offline');
+        }
+      } else {
+        setSyncStatus('error', 'No Cloud Config');
+      }
+    })();
+  </script>
+</body>
+</html>
